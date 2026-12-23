@@ -1,25 +1,19 @@
-"""Doubles standing in for the runtime, and for what the flow is handed.
-
-`hmz.flows` names one thing outside itself, `hmz.runtime.flowing.engine`, and only when
-`flow`, `load` or `Outworlder.new` is called. `engine` puts a mock in its place; `load`
-imports the flow afresh against that mock, so the flow's own function is what is run.
-"""
+"""Doubles standing in for the runtime, and for what the flow is handed."""
 
 from __future__ import annotations
 
-import importlib
+import importlib.util
 import sys
 from dataclasses import dataclass
+from pathlib import Path
 from typing import TYPE_CHECKING, Any
 from unittest import mock
 
 if TYPE_CHECKING:
     import pytest
 
-#: The module `flow`, `load` and `Outworlder.new` hand their calls to.
+ROOT = Path(__file__).resolve().parent.parent
 ENGINE = "hmz.runtime.flowing.engine"
-
-#: The workspace the flow is handed.
 WORKSPACE = mock.sentinel.workspace
 
 
@@ -44,11 +38,15 @@ def engine(monkeypatch: pytest.MonkeyPatch) -> mock.Mock:
 
 
 def load(monkeypatch: pytest.MonkeyPatch, name: str) -> Any:
-    """Imports the flow `name` afresh against the engine in place, put back after."""
-    # Recorded first, so that the import's own entry is undone with the test.
+    """Imports this flow's root `__init__.py` afresh against the engine in place."""
     monkeypatch.setitem(sys.modules, name, None)
     del sys.modules[name]
-    return importlib.import_module(name)
+    spec = importlib.util.spec_from_file_location(name, ROOT / "__init__.py")
+    assert spec is not None and spec.loader is not None
+    module = importlib.util.module_from_spec(spec)
+    monkeypatch.setitem(sys.modules, name, module)
+    spec.loader.exec_module(module)
+    return module
 
 
 def agent(*turns: str | BaseException) -> mock.Mock:

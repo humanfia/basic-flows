@@ -3,7 +3,7 @@ type = "flow"
 id = "rlar"
 name = "RLAR"
 description = "RLAR: an actor works in one session until a fresh reviewer, reading the repository each round, says the task is done."
-url = "git+https://github.com/humanfia/flows#rlar"
+url = "git+https://github.com/humanfia/basic-flows#rlar"
 
 [entries.rlar]
 function = "__init__:rlar"

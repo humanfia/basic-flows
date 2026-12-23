@@ -3,7 +3,7 @@ type = "flow"
 id = "stateful_ralph"
 name = "Stateful Ralph Loop"
 description = "The Ralph Loop with memory: the task again and again in one session that remembers every round."
-url = "git+https://github.com/humanfia/flows#stateful_ralph"
+url = "git+https://github.com/humanfia/basic-flows#stateful_ralph"
 
 [entries.stateful_ralph]
 function = "__init__:stateful_ralph"

@@ -17,10 +17,52 @@ env:
   FORCE_COLOR: "1"
 
 jobs:
+  discover:
+    name: discover
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    outputs:
+      flows: ${{ steps.find.outputs.flows }}
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+
+      - name: Discover flow subprojects
+        id: find
+        run: |
+          flows="$(python3 - <<'PY'
+          import json
+          from pathlib import Path
+
+          found = sorted(
+              p.name
+              for p in Path(".").iterdir()
+              if p.is_dir()
+              and not p.name.startswith(".")
+              and (p / "hmz.toml").is_file()
+              and (p / "pyproject.toml").is_file()
+          )
+          if not found:
+              raise SystemExit("No flow subprojects found")
+          print(json.dumps(found))
+          PY
+          )"
+          echo "flows=$flows" >> "$GITHUB_OUTPUT"
+          echo "Discovered flows: $flows"
+
   lint:
-    name: lint
+    name: lint (${{ matrix.flow }})
+    needs: discover
     runs-on: ubuntu-latest
     timeout-minutes: 10
+    strategy:
+      fail-fast: false
+      matrix:
+        flow: ${{ fromJson(needs.discover.outputs.flows) }}
+    defaults:
+      run:
+        working-directory: ${{ matrix.flow }}
     steps:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
         with:
@@ -30,7 +72,7 @@ jobs:
         with:
           enable-cache: true
 
-      - name: The lockfile matches pyproject.toml
+      - name: Check lockfile
         run: uv lock --check
 
       - run: uv sync --locked
@@ -40,13 +82,18 @@ jobs:
       - run: uv run --locked ruff format --check
 
   test:
-    name: test (${{ matrix.os }})
+    name: test (${{ matrix.flow }} · ${{ matrix.os }})
+    needs: discover
     runs-on: ${{ matrix.os }}
     timeout-minutes: 20
     strategy:
       fail-fast: false
       matrix:
+        flow: ${{ fromJson(needs.discover.outputs.flows) }}
         os: [ubuntu-latest, macos-latest]
+    defaults:
+      run:
+        working-directory: ${{ matrix.flow }}
     steps:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
         with:

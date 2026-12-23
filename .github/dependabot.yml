@@ -12,7 +12,8 @@ updates:
       prefix: ci
 
   - package-ecosystem: uv
-    directory: /
+    directories:
+      - "/*"
     schedule:
       interval: monthly
     groups:

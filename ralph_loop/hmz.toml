@@ -3,7 +3,7 @@ type = "flow"
 id = "ralph_loop"
 name = "Ralph Loop"
 description = "The Ralph Loop: the task again and again, a fresh session every round, until the budget is spent."
-url = "git+https://github.com/humanfia/flows#ralph_loop"
+url = "git+https://github.com/humanfia/basic-flows#ralph_loop"
 
 [entries.ralph_loop]
 function = "__init__:ralph_loop"

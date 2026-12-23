@@ -3,7 +3,7 @@ type = "flow"
 id = "goal"
 name = "Goal"
 description = "The harness's own /goal: the task set once as the agent's goal, worked until it is met or the budget is spent."
-url = "git+https://github.com/humanfia/flows#goal"
+url = "git+https://github.com/humanfia/basic-flows#goal"
 
 [entries.goal]
 function = "__init__:goal"

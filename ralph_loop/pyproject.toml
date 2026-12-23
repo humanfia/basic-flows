@@ -1,0 +1,40 @@
+[project]
+name = "ralph-loop"
+version = "0.2.0"
+description = "The task again and again, a fresh session every round, until the budget is spent."
+readme = "README.md"
+requires-python = ">=3.13"
+license = "Apache-2.0"
+dependencies = []
+
+[project.urls]
+Repository = "https://github.com/humanfia/basic-flows"
+Issues = "https://github.com/humanfia/basic-flows/issues"
+
+[dependency-groups]
+dev = [
+    "pytest>=8",
+    "pytest-asyncio>=1.4.0",
+    "pytest-timeout>=2.3",
+    "ruff>=0.16.5",
+]
+hmz = ["hmz @ git+https://github.com/humanfia/humanize@2ace4953ba2de3653c919fd01041b729c3fbc30c"]
+
+[tool.uv]
+package = false
+default-groups = ["dev", "hmz"]
+
+[tool.pytest.ini_options]
+addopts = ["--strict-markers", "--strict-config", "-ra"]
+asyncio_mode = "auto"
+asyncio_default_fixture_loop_scope = "function"
+pythonpath = ["."]
+testpaths = ["tests"]
+timeout = 300
+
+[tool.ruff]
+line-length = 88
+
+[tool.ruff.lint]
+select = ["E", "W", "F", "I", "B", "UP", "SIM", "RUF"]
+ignore = ["E501"]

@@ -24,7 +24,7 @@ You need [hmz](https://github.com/humanfia/humanize). In hmz, open `/flow`, go t
 To run a release without installing it, name it by its git ref:
 
 ```sh
-hmz exec -f git+https://github.com/humanfia/flows@ralph_loop-v0.2.0#ralph_loop ...
+hmz exec -f git+https://github.com/humanfia/basic-flows@ralph_loop-v0.2.0#ralph_loop ...
 ```
 
 ## Usage
