@@ -22,8 +22,8 @@ def loop(engine: mock.Mock, monkeypatch: pytest.MonkeyPatch) -> ModuleType:
 def test_continue_loop_keeps_nothing_and_needs_one_agent(loop: Any) -> None:
     declared = loop.continue_loop.declared
     assert declared["resumable"] is False
-    assert declared["agents"].__required_keys__ == {"agent"}
-    assert declared["envs"].__required_keys__ == {"workspace"}
+    assert set(declared["agents"].__annotations__) == {"agent"}
+    assert set(declared["envs"].__annotations__) == {"workspace"}
 
 
 async def test_the_task_goes_once_and_then_continue_in_one_session(loop: Any) -> None:

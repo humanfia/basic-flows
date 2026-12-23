@@ -22,7 +22,7 @@ def goal(engine: mock.Mock, monkeypatch: pytest.MonkeyPatch) -> ModuleType:
 def test_goal_asks_for_a_harness_with_a_goal_command(goal: Any) -> None:
     declared = goal.goal.declared
     assert declared["resumable"] is False
-    assert declared["agents"].__required_keys__ == {"worker"}
+    assert set(declared["agents"].__annotations__) == {"worker"}
     assert {Agent, GoalCommandAgentMixin} <= set(goal.Worker.__mro__)
 
 

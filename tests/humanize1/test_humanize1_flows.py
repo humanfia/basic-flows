@@ -241,7 +241,7 @@ def test_each_flow_declares_the_pinned_interface(name: str) -> None:
     (workspace,) = declared.envs
     assert workspace.name == "workspace"
     assert workspace.auto
-    assert workspace.capabilities == frozenset({ShellEnvMixin, FilesEnvMixin})
+    assert workspace.capabilities >= frozenset({ShellEnvMixin, FilesEnvMixin})
     params, fields = pinned["params"]
     assert declared.params.__name__ == params
     assert list(declared.params.model_fields) == fields

@@ -27,7 +27,7 @@ def review(rlar: Any, notes: str, *, done: bool = False) -> Any:
 def test_rlar_is_resumable_with_an_actor_and_a_reviewer(rlar: Any) -> None:
     declared = rlar.rlar.declared
     assert declared["resumable"] is True
-    assert declared["agents"].__required_keys__ == {"actor", "reviewer"}
+    assert set(declared["agents"].__annotations__) == {"actor", "reviewer"}
 
 
 @pytest.mark.parametrize(

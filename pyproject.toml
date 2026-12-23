@@ -19,18 +19,12 @@ dev = [
     "pytest-timeout>=2.3",
     "ruff>=0.16.5",
 ]
-# The hmz every flow but flame_chasoid is tested against: their tests read the interface each
-# declares as that hmz reports it.
-hmz = ["hmz @ git+https://github.com/humanfia/humanize@754d74a2ba5af633a5e75c32c3e4356552884e68"]
-# flame_chasoid is tested against the hmz the flowverse installs with, its Permission presets
-# and per-limit grace included.
-hmz-flame-chasoid = ["hmz @ git+https://github.com/humanfia/humanize@2ace4953ba2de3653c919fd01041b729c3fbc30c"]
+hmz = ["hmz @ git+https://github.com/humanfia/humanize@2ace4953ba2de3653c919fd01041b729c3fbc30c"]
 
 [tool.uv]
 # Each flow is a directory hmz imports, not a package anybody installs.
 package = false
 default-groups = ["dev", "hmz"]
-conflicts = [[{ group = "hmz" }, { group = "hmz-flame-chasoid" }]]
 
 [tool.pytest.ini_options]
 addopts = ["--strict-markers", "--strict-config", "-ra"]
@@ -47,9 +41,3 @@ line-length = 88
 select = ["E", "W", "F", "I", "B", "UP", "SIM", "RUF"]
 # The formatter owns line length; prose it cannot split is left as written.
 ignore = ["E501"]
-
-[tool.ruff.lint.per-file-ignores]
-# Flow state is read as the flow API documents it, which is not as a dict.
-"flame_chasoid/**" = ["SIM401"]
-# A test loads the flow, which puts its directory on `sys.path`, before importing from it.
-"tests/flame_chasoid/**" = ["E402", "SIM401"]

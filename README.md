@@ -13,10 +13,11 @@ Each flow is shown by its name, its `hmz.toml`'s `name`; its id is what refs, ta
 | Stateful Ralph Loop | `stateful_ralph` | The Ralph Loop with memory: the task again and again in one session that remembers every round. | [docs](stateful_ralph/README.md) |
 | Continue Loop | `continue_loop` | The task once, then "continue" in the same session until the budget is spent. | [docs](continue_loop/README.md) |
 | Goal | `goal` | The harness's own /goal: the task set once as the agent's goal, worked until it is met or the budget is spent. | [docs](goal/README.md) |
-| Flame-Chase | `flame_chase` | Two agents take turns on the same task, each turn a fresh session, until the budget is spent. | [docs](flame_chase/README.md) |
-| Flame-Chasoid | `flame_chasoid` | The Flame-Chase and its variants (agent cleanup, fixed interrupt, parallel lanes) as subflows of one flow. | [docs](flame_chasoid/README.md) |
 | RLAR | `rlar` | An actor works in one session until a fresh reviewer, reading the repository each round, says the task is done. | [docs](rlar/README.md) |
 | RLCR | `humanize1` | PolyArch/humanize's gen-idea, gen-plan and RLCR loops: plan first, then build under review. | [docs](humanize1/README.md) |
+
+Flame-Chase and its parameterized variants now live in their own repository at
+[humanfia/flame-chase](https://github.com/humanfia/flame-chase).
 
 ## Install
 
@@ -37,8 +38,7 @@ Each flow's `hmz.toml` describes it to hmz releases that read the format: its `i
 name it is called by), `name`, `description`, `url`, and one `[entries.<key>]` table per
 flow it can be called as, `<id>:<key>`, with `function = "<module>:<attr>"` naming a
 `@flow` relative to the flow's directory (`__init__` is its `__init__.py`). A flow with one
-entry is called by its `id` alone. Earlier hmz releases ignore the file and import the
-directory as before. `tests/test_manifests.py` checks every manifest.
+entry is called by its `id` alone. `tests/test_manifests.py` checks every manifest.
 
 ## Releasing
 
@@ -49,10 +49,6 @@ flow by a flow-ref under its `verse/`, `url = "git+https://github.com/humanfia/f
 and hmz takes the flow's versions from this repository's tags, installing the newest that is
 not a prerelease (`-rc.1`) unless told otherwise.
 
-hmz releases that do not read `hmz.toml` list the flowverse's older index,
-`flows/<flow>/<version>/flow.yaml`, instead. It is frozen at the versions released before
-`hmz.toml`; those versions hold none, so a newer hmz lists their tags but refuses to install them.
-
 The versions released before the flows moved here keep their original commits, which this
 repository's history holds, and their original tags under the `<flow>-` prefix.
 
@@ -60,13 +56,9 @@ repository's history holds, and their original tags under the `<flow>-` prefix.
 
 ```sh
 uv sync
-uv run pytest --ignore=tests/flame_chasoid
-uv run --no-default-groups --group dev --group hmz-flame-chasoid pytest tests/flame_chasoid
+uv run pytest
 uv run ruff check && uv run ruff format --check
 ```
-
-`flame_chasoid` is tested against the hmz the flowverse installs with; the other flows' tests
-still read their declared interface as an earlier hmz reports it, so they run against that one.
 
 ## License
 

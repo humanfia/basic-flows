@@ -22,8 +22,8 @@ def ralph(engine: mock.Mock, monkeypatch: pytest.MonkeyPatch) -> ModuleType:
 def test_stateful_ralph_is_resumable_and_needs_one_agent(ralph: Any) -> None:
     declared = ralph.stateful_ralph.declared
     assert declared["resumable"] is True
-    assert declared["agents"].__required_keys__ == {"agent"}
-    assert declared["envs"].__required_keys__ == {"workspace"}
+    assert set(declared["agents"].__annotations__) == {"agent"}
+    assert set(declared["envs"].__annotations__) == {"workspace"}
 
 
 async def test_every_round_is_the_task_in_the_one_session_kept(ralph: Any) -> None:
