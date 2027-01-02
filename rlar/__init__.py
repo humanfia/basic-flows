@@ -26,7 +26,7 @@ from pydantic import BaseModel, Field
 class Reviewer(Agent):
     """A fresh reader of each round, carrying the flow's own way of writing a review."""
 
-    _skills = ("review-notes",)
+    skills = ("review-notes",)
 
 
 class Agents(AgentCollection):
